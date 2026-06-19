@@ -228,7 +228,7 @@ def jpeg_walker(data, start):
         else:
             break
     return -1
-    # Marker structure exhausted without finding EOI — file is corrupt or truncated
+# If the marker structure is exhausted without finding EOI that means that the file is either corrupt or truncated
 # what the carve_jpegs function does is it searches for the JPEG header, 
 # then uses jpeg_walker to try to find the exact end of the file by parsing the JPEG structure.
 # If that fails, it falls back to searching for the FF D9 footer with a minimum size check. 
@@ -265,10 +265,9 @@ def carve_jpegs(data, output_dir, start_index=0, verbose=False):
             print(f'{DIM_WHITE}      Bytes: {data[header:header+4].hex(" ").upper()}{RESET}')
 
         if header + 3 >= len(data) or data[header + 3] not in VALID_MARKERS:
-            # header + 3 >= len(data) : header is too close to the end of the
+            # header + 3 >= len(data) : it means that header is too close to the end of the
             # image to have a fourth byte: skip it to avoid an IndexError crash.
-            # data[header + 3] not in VALID_MARKERS : the fourth byte does not
-            # match any known JPEG marker: this is a false positive header match.
+            # data[header + 3] not in VALID_MARKERS : the fourth byte does not match any known JPEG marker: this is a false positive header match.
             if verbose:
                 print(f'{YELLOW}  [~] Fourth byte {hex(data[header+3])} not in VALID_MARKERS, false positive detected, skipping{RESET}')
             search_from = header + 1
@@ -725,7 +724,7 @@ class FileCarverShell(cmd.Cmd):
         return True
 
     def do_quit(self, line):
-        # Alias for exit, both commands do the same thing
+        # Alias for exit (both commands do the same thing)
         return self.do_exit(line)
 
     # do_help
@@ -765,7 +764,7 @@ class FileCarverShell(cmd.Cmd):
 # ─────────────────────────────────────────────────────────────────────────────
 # ENTRY POINT
 # ─────────────────────────────────────────────────────────────────────────────
-# This block only runs when carver.py is executed directly — not when it is
+# This block only runs when carver.py is executed directly not when it is
 # imported as a module by another script.
 # os.system('clear') clears the terminal before printing the banner so the
 # tool launches cleanly without leftover text from the previous session.
