@@ -3,9 +3,9 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # FileCarver Installer
 # This script installs filecarver as a system-wide command on Kali Linux.
-# It handles everything automatically — permissions, symlinks, dependencies.
+# It handles: permissions, symlinks, dependencies.
 # Run it once with: sudo bash install.sh
-# After that, just type: filecarver
+# After that just type: filecarver
 # ─────────────────────────────────────────────────────────────────────────────
 
 # ── Colors ───────────────────────────────────────────────────────────────────
