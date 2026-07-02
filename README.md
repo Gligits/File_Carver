@@ -3,7 +3,7 @@
 
 A Python-based file carver that recovers deleted or hidden JPEG and PNG image
 files from raw disk images using binary signature (magic byte) analysis.
-Built as part of a Cybersecurity / Digital Forensics course project.
+Built as a part of digital Forensics course.
 
 > **Platform:** Kali Linux (recommended)
 > **Language:** Python 3.8+
